@@ -11,8 +11,14 @@ could have seen it. Two tests, in increasing cost:
 
 * ``center`` compares the box centre's bearing against each camera's horizontal field of view. It
   ignores elevation and image bounds, and is a good default.
-* ``corners`` projects all eight corners and asks whether any lands inside an image. Stricter, and
-  the right choice when the vertical field of view is narrow.
+* ``corners`` projects all eight corners and asks whether any lands inside an image, so it accounts
+  for both.
+
+Neither test contains the other, so changing mode can drop boxes as well as add them. ``corners``
+is stricter about elevation and image bounds: a box directly overhead is within bearing but projects
+off the top of the image. ``center`` is stricter at the horizontal edge, where a box whose centre
+has left the field of view can still have corners imaged. Prefer ``corners`` when the vertical field
+of view is narrow enough that bearing alone overcounts.
 
 A rig covering the full circle short-circuits: every box is visible, and the filter costs nothing.
 """
