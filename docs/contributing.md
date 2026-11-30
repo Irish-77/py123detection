@@ -19,9 +19,10 @@ training-side plugin imports mmdet3d lazily, inside the one module that needs it
 need a working mmdet3d installation to work on most of this codebase**, which is deliberate: a
 mmcv/mmdet3d environment is pinned to Python 3.8 and sometimes painful to build.
 
-Concretely, 255 of the 584 unit tests run with nothing but `[dev]` installed, and `pytest -m "not
-torch"` selects exactly those. The rest need the `torch` extra. CI runs both selections as separate
-jobs, so neither can quietly stop working.
+Concretely, 287 of the 616 unit tests run without torch, and `pytest -m "not torch"` selects
+exactly those. The rest need the `torch` extra. CI runs both selections as separate jobs, so
+neither can quietly stop working, and its export job installs `[dev,nuscenes]`: the devkit is part
+of the export side, since `core.evaluation` scores with it, and it pulls no torch.
 
 Add the extras for the part you are touching:
 

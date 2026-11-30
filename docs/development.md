@@ -65,7 +65,7 @@ docs/
   guides/                    task-oriented pages: what to export, extrinsics, training, ...
   api/                       API reference, generated from the docstrings
   other-datasets.md          exporting a dataset that is not nuScenes
-tests/                       584 unit tests + 28 integration tests
+tests/                       616 unit tests + 28 integration tests
 ```
 
 ## Tests
